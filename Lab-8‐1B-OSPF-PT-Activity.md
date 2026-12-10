@@ -1,0 +1,12 @@
+configuring OSPF 
+- `en`
+- `conf t`
+- `hostname "name"-EastRouter2`
+- `interface gig0/0`
+- `ip address x.x.x.x x.x.x.x2`
+- `no shutdown`
+- `router ospf 1`
+- `network x.x.x.x x.x.x.x area 0`
+- `network x.x.x.x0 x.x.x.x area 0`
+- `end`
+- `copy run start`
