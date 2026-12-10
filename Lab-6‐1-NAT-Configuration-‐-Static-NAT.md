@@ -1,5 +1,3 @@
-# Lab 6-1: Static NAT
-
 ## Setting NAT interfaces
 - `enable`
 - `configure terminal`
