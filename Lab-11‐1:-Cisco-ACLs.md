@@ -1,0 +1,36 @@
+## Commands to configure a Standard ACL
+- `en`
+- `conf t`
+- `ip access-list standard STND-1`
+- `deny 192.168.11.0 0.0.0.255`
+- `permit any`
+- `interface serial0/0/0`
+- `ip access-group STND-1 in`
+- `end`
+- `copy run start`
+
+## Commands to configure an Extended ACL
+- `ip access-list extended EXTEND-1`
+- `deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1`
+- `permit ip any any`
+- `interface serial0/0/0`
+- `ip access-group EXTEND-1 out`
+
+## Bonus ACL
+- `ip access-list extended SERVER-ACCESS`
+- `permit tcp any host 192.168.20.200 eq 25`
+- `deny ip any host 192.168.20.200`
+- `permit tcp any host 192.168.20.201 eq 80`
+- `deny ip any host 192.168.20.201`
+- `permit ip any any`
+- `interface fa0/0`
+- `ip access-group SERVER-ACCESS out`
+
+## Troubleshooting commands
+- `show access-lists`
+- `show run`
+- `show ip interface serial0/0/0`
+- `ping 192.168.30.10`
+- `ping 200.200.200.1`
+- `telnet 192.168.20.200 25`
+- Web Browser to `192.168.20.201`
